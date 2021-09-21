@@ -52,6 +52,11 @@ if isMac():
 
 		return True
 
+	def fixGo111Module():
+		environ['GO111MODULE'] = fixPathSettings.get("additional_go111module")
+
+		return True
+
 
 	def plugin_loaded():
 		global fixPathSettings
@@ -59,6 +64,7 @@ if isMac():
 		fixPathSettings.clear_on_change('fixpath-reload')
 		fixPathSettings.add_on_change('fixpath-reload', fixPath)
 		fixPathSettings.add_on_change('fixgopath-reload', fixGoPath)
+		fixPathSettings.add_on_change('fixgo111module-reload', fixGo111Module)
 
 		# Save the original environ (particularly the original PATH) to restore later
 		global originalEnv
@@ -67,6 +73,7 @@ if isMac():
 
 		fixPath()
 		fixGoPath()
+		fixGo111Module()
 
 
 	def plugin_unloaded():
